@@ -72,7 +72,7 @@ A chunker can be set by using `setChunkerOption(ChunkerOption)`, `setChunkerCore
 
 ***
 
-The chunkers will try to strive for an expected chunk size setable by `setExpectedChunkSize(int)`.
+The chunkers will try to strive for an expected chunk size settable by `setExpectedChunkSize(int)`. A minimal size given by `setMinimalChunkSize(int)` and a maximal size given by `setMaximalChunkSize(int)`.
 
 ***
 
@@ -84,6 +84,18 @@ Alternatively, `setHashTableOption(HashTableOption)` can be used to choose from 
 
 ***
 
+The algorithms are heavily steered by masks which define the cut-points. By default they are generated randomly using a fixed seed that can be changed by using `setMaskGenerationSeed(long)`.
+
+There are different techniques available to generate masks, they can be set using `setMaskOption(MaskOption)`:
+* `FastCDC`
+* `Nlfiedler Rust`
+
+To achieve a distribution of chunk sizes as close as possible to the expected size, normalization levels are used during mask generation. `setNormalizationLevel(int)` is used to change the level. The higher the level, the closer the sizes are to the expected size, for the cost of a worse deduplication rate.
+
+Alternatively, masks can be set manually using `setMaskSmall(long)` for the mask used when the chunk is still smaller than the expected size and `setMaskLarge(long)` for bigger chunks respectively.
+
+***
+
 After a chunk has been read, a hash is generated based on its content. The algorithm used for this process can be set by `setHashMethod(String)`, it has to be supported and accepted by `java.security.MessageDigest`.
 
 ***
@@ -91,9 +103,14 @@ After a chunk has been read, a hash is generated based on its content. The algor
 Finally, a chunker using the selected properties can be created using `build()`.
 
 The **default configuration** of the builder is:
-* `ChunkerOption#FAST_CDC`
-* `8 * 1024`
-* `HashTableOption#RTPAL`
-* `SHA-1`
+* Chunker option: `ChunkerOption#FAST_CDC`
+* Expected size: `8 * 1024`
+* Minimal size: `2 * 1024`
+* Maximal size: `64 * 1024`
+* Hash table option: `HashTableOption#RTPAL`
+* Mask generation seed: `941568351`
+* Mask option: `MaskOption#FAST_CDC`
+* Normalization level: `2`
+* Hash method: `SHA-1`
 
 The methods `fastCdc()`, `nlFiedlerRust()` and `fsc()` can be used to get a configuration that uses the given algorithms as originally proposed.
