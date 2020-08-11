@@ -72,7 +72,7 @@ A chunker can be set by using `setChunkerOption(ChunkerOption)`, `setChunkerCore
 
 ***
 
-The chunkers will try to strive for an expected chunk size settable by `setExpectedChunkSize(int)`. A minimal size given by `setMinimalChunkSize(int)` and a maximal size given by `setMaximalChunkSize(int)`.
+The chunkers will try to strive for an expected chunk size settable by `setExpectedChunkSize(int)`. A minimal size given by `setMinimalChunkSizeFactor(double)` and a maximal size given by `setMaximalChunkSizeFactor(double)`.
 
 ***
 
@@ -105,8 +105,8 @@ Finally, a chunker using the selected properties can be created using `build()`.
 The **default configuration** of the builder is:
 * Chunker option: `ChunkerOption#FAST_CDC`
 * Expected size: `8 * 1024`
-* Minimal size: `2 * 1024`
-* Maximal size: `64 * 1024`
+* Minimal size factor: `0.25`
+* Maximal size factor: `8`
 * Hash table option: `HashTableOption#RTPAL`
 * Mask generation seed: `941568351`
 * Mask option: `MaskOption#FAST_CDC`
