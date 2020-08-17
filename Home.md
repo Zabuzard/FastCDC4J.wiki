@@ -73,7 +73,7 @@ var files = Files.walk(buildPath)
 
 files.parallelStream(
     .map(chunker::chunk)
-    .forEach(chunks -> chunks.forEach(chunkAction));
+    .forEach(chunkAction);
 ```
 
 # Builder
