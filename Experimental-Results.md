@@ -1,6 +1,6 @@
 # Experimental Results
 
-We compared the performance of **FSC** against **FastCDC**, with various expected chunk size settings on multiple builds of the game **Rainbow Six Siege**.
+We compared the performance of **FSC** against **FastCDC**, with various expected chunk size settings on multiple builds of a popular AAA game.
 
 ## Setup
 
@@ -17,9 +17,10 @@ Two metrics are measured,
 
 ## Results
 
-Results for Rainbow Six Siege are:
+Results for the game are:
 
-...
+![](https://i.imgur.com/O3fNKDG.png)
+![](https://i.imgur.com/2R0Zq7G.png)
 
 ## Summary
 
