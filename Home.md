@@ -64,14 +64,14 @@ Even if files in the build are modified or data is shifted around, chunks will l
 Directory traversal is executed single-threaded, however multi-threaded chunking on a per-file base can be implemented easily:
 
 ```java
-Consumer<Chunk> chunkAction = ...
+Consumer<? super Iterable<Chunk>> chunkAction = ...
 
 // Files.walk has poor multi-threading characteristics, use a List instead
 var files = Files.walk(buildPath)
     .filter(Files::isRegularFile)
     .collect(Collectors.toList());
 
-files.parallelStream(
+files.parallelStream()
     .map(chunker::chunk)
     .forEach(chunkAction);
 ```
