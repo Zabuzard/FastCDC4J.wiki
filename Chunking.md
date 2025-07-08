@@ -82,7 +82,7 @@ A disadvantage of this poor strategy is that the chunk size is extremely variabl
 
 ### FastCDC
 
-Fast-Content-Defined-Chunking (see [publication](https://www.usenix.org/system/files/conference/atc16/atc16-paper-xia.pdf)) is an efficient chunking algorithm for content-defined-chunking based on [rolling hashes](https://en.wikipedia.org/wiki/Rolling_hash). It was developed as faster alternative to existing CDC algorithms using [Rabin-](https://en.wikipedia.org/wiki/Rabin_fingerprint) or ![https://en.wikipedia.org/wiki/Adler-32](Adler-32) fingerprints.
+Fast-Content-Defined-Chunking (see [publication](https://www.usenix.org/system/files/conference/atc16/atc16-paper-xia.pdf)) is an efficient chunking algorithm for content-defined-chunking based on [rolling hashes](https://en.wikipedia.org/wiki/Rolling_hash). It was developed as faster alternative to existing CDC algorithms using [Rabin-](https://en.wikipedia.org/wiki/Rabin_fingerprint) or [Adler-32](https://en.wikipedia.org/wiki/Adler-32) fingerprints.
 
 #### Fingerprint
 
